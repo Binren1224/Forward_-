@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>李华 - 个人简介展示网站</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        /* 全局样式 */
+        body {
+            background-color: #f0f8ff;
+            color: #333;
+        }
+
+        a {
+            text-decoration: none;
+            color: #fff;
+        }
+
+        .container {
+            width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* 顶部导航栏 */
+        .header {
+            background-color: #2c6ecb;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+
+        .logo {
+	float: left;
+	font-size: 24px;
+	font-weight: bold;
+	color: #fff;
+        }
+
+        .logo span {
+            color: #ffd700;
+        }
+
+        .nav {
+            float: right;
+		}
+
+        .nav a {
+            font-size: 16px;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .nav ul li a:hover {
+            background-color: #1e50b3;
+        }
+
+        /* Banner轮播图 */
+        .banner {
+            width: 100%;
+            height: 600px;
+            overflow: hidden;
+            position: relative;
+            margin-top: 10px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .banner .slide {
+            width: 300%;
+            height: 100%;
+            display: flex;
+            animation: bannerSlide 15s infinite;
+        }
+
+        .banner .slide-item {
+            width: 100%;
+            height: 100%;
+        }
+
+        .banner .slide-item img {
+            width:100%;
+            height:100%;
+            object-fit: cover;
+        }
+
+        @keyframes bannerSlide {
+            0%, 25% {margin-left: 0;}
+            30%, 55% {margin-left: -100%;}
+            60%, 85% {margin-left: -200%;}
+            90%, 100% {margin-left: 0;}
+        }
+
+        /* 卡片通用样式 */
+        .card {
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-title {
+            color: #2c6ecb;
+            font-size: 22px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e6f0ff;
+        }
+
+        /* 首页内容区 */
+        .main {
+            padding: 30px 0;
+        }
+
+        .home-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .info-card {
+            width: 48%;
+        }
+
+        .info-list {
+            list-style: none;
+            line-height: 2.2;
+        }
+
+        .info-list li span {
+            font-weight: bold;
+            color: #2c6ecb;
+            width: 80px;
+            display: inline-block;
+        }
+
+        .hobby-card {
+            width: 100%;
+        }
+
+        .hobby-list {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .hobby-item {
+            width: 150px;
+        }
+
+        .hobby-item img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin-bottom: 10px;
+            border: 3px solid #e6f0ff;
+        }
+		        .food-section {
+            margin-bottom: 60px;
+        }
+        .food-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        .food-card {
+            background-color: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .food-card:hover {
+            transform: translateY(-5px);
+        }
+        .food-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        .food-info {
+            padding: 15px;
+        }
+        .food-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .food-shop {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        .food-rating {
+            color: #ffd700;
+            margin-bottom: 8px;
+        }
+        .food-desc {
+            font-size: 13px;
+            color: #888;
+        }
+		        .moments-section {
+
+        }
+        .moments-header {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background-color: #fff;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 15px;
+        }
+        .user-info .nickname {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+        .user-info .signature {
+            font-size: 13px;
+            color: #888;
+            margin-top: 3px;
+        }
+        .publish-btn {
+            margin-left: auto;
+            padding: 8px 15px;
+            background-color: #ff7e5f;
+            color: #fff;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+        .moments-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .moment-card {
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .moment-time {
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 10px;
+        }
+        .moment-content {
+            font-size: 15px;
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+        .moment-imgs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 5px;
+        }
+        .moment-img {
+            width: 100%;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+        .moment-interact {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #eee;
+            display: flex;
+            gap: 20px;
+        }
+        .interact-btn {
+            font-size: 13px;
+            color: #666;
+            cursor: pointer;
+        }
+
+        /* 底部版权 */
+        .footer {
+            background-color: #2c6ecb;
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 30px;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .contact {
+            margin-bottom: 10px;
+        }
+
+        /* 清除浮动 */
+        .clearfix::after {
+            content: "";
+            display: block;
+            clear: both;
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="header">
+        <div class="container clearfix">
+            <div class="logo"><img src="素材照片/logo.png" width="35" height="35"><span>个人简介</span></div>
+            <nav class="nav">
+            <a href="#">首页</a>
+            <a href="#">个人简介</a>
+            <a href="#">家庭</a>
+            <a href="#">个人爱好</a>
+            <a href="#">美食美物</a>
+            <a href="#">个人朋友圈</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Banner轮播图 -->
+    <div class="container">
+      <div class="banner">
+            <div class="slide">
+                <div class="slide-item"><img src="素材照片/家庭.jpg" width="4051" height="2767"></div>
+                <div class="slide-item"><img src="素材照片/美景.jpg" width="3648" height="2736"></div>
+                <div class="slide-item"><img src="素材照片/爱好.jpg" width="3508" height="2480"></div>
+            </div>
+        </div>
+
+        <!-- 首页内容区 -->
+        <main class="main">
+            <div class="home-content">
+                <!-- 个人基本信息卡片 -->
+                <div class="card info-card">
+                    <h3 class="card-title">个人基本信息</h3>
+                    <ul class="info-list">
+                        <li><span>姓名</span>：Forward</li>
+                        <li><span>身份</span>：本科生</li>
+                        <li><span>政治面貌</span>：共青团员</li>
+                        <li><span>家乡</span>：十堰</li>
+                    </ul>
+                </div>
+
+                <!-- 家庭情况卡片 -->
+                <div class="card info-card">
+                    <h3 class="card-title">家庭情况</h3>
+                    <ul class="info-list">
+                        <li><span>家庭成员</span>：爷爷、奶奶</li>
+                        <li><span></span>：爸爸、妈妈</li>
+                        <li><span></span>：我、妹妹</li>
+                    </ul>
+                </div>
+
+                <!-- 个人爱好卡片 -->
+                <div class="card hobby-card">
+                    <h3 class="card-title">个人爱好</h3>
+                    <div class="hobby-list">
+                        <div class="hobby-item">
+                            <img src="素材照片/羽毛球.jpg" width="1920" height="1080">
+                            <p>羽毛球</p >
+                      </div>
+                        <div class="hobby-item">
+                            <img src="素材照片/乒乓球.jpg" width="3072" height="4096">
+                            <p>乒乓球</p >
+                      </div>
+                        <div class="hobby-item">
+                          <img src="素材照片/足球.jpg" width="1349" height="757">
+                          <p>足球</p >
+                      </div>
+                    </div>
+                </div>
+            </div>
+                    <!-- 美食板块 -->
+        <section class="food-section">
+            <h2>美食美物：舌尖风物</h2>
+            <div class="food-list">
+              <div class="food-card">
+                <img src="素材照片/红烧肉.png" height="250" width="300">
+                <div class="food-info">
+                      <div class="food-name">秘制红烧肉</div>
+                        <div class="food-shop">老街私房菜馆</div>
+                        <div class="food-rating">★★★★★</div>
+                        <div class="food-desc">肥而不腻，酱汁浓郁，配米饭超绝</div>
+              </div>
+      </div>
+                <div class="food-card">
+                    <img src="素材照片/螺狮粉.png" height="250" width="300">
+                    <div class="food-info">
+                    <div class="food-name">经典螺蛳粉</div>
+                        <div class="food-shop">柳州螺蛳粉店</div>
+                        <div class="food-rating">★★★★☆</div>
+                        <div class="food-desc">酸笋够味，腐竹酥脆，汤头鲜辣</div>
+                    </div>
+                </div>
+                <div class="food-card">
+                    <img src="素材照片/北京烤鸭.png" height="250" width="300">
+<div class="food-info">
+            <div class="food-name">北京烤鸭</div>
+                        <div class="food-shop">北京烤鸭（深圳大学）店</div>
+                        <div class="food-rating">★★★★★</div>
+                        <div class="food-desc">色泽红润，肉质肥而不腻，外脆里嫩</div>
+                  </div>
+              </div>
+                <div class="food-card">
+                    <img src="素材照片/蛋糕.png" height="250" width="300">
+                    <div class="food-info">
+                      <div class="food-name">抹茶慕斯蛋糕</div>
+                        <div class="food-shop">甜觅烘焙坊</div>
+                        <div class="food-rating">★★★★★</div>
+                        <div class="food-desc">入口即化，抹茶清香，甜度适中</div>
+                  </div>
+              </div>
+</div>
+        </section>
+                <section class="moments-section">
+                <!--个人朋友圈-->
+            <h2>个人朋友圈：我的生活边角料</h2>
+            <div class="moments-header">
+                <img src="素材照片/头像.jpg" width="50" height="50">
+                <div class="user-info">
+                  <div class="nickname">生活记录者</div>
+                    <div class="signature">把平凡的日子过成诗</div>
+              </div>
+                <button class="publish-btn">发布动态</button>
+            </div>
+            <div class="moments-list">
+                <div class="moment-card">
+                    <div class="moment-time">2025-10-01 18:30</div>
+                    <div class="moment-content">今天去海边看了日落，海风温柔，晚霞超美，治愈了所有不开心～</div>
+                    <div class="moment-imgs">
+                        <img src="素材照片/日落1.jpg" width="250" height="250">
+                        <img src="素材照片/日落2.jpg" width="250" height="250">
+                        <img src="素材照片/日落3.jpg" width="250" height="250">
+                        </div>
+                    <div class="moment-interact">
+                        <div class="interact-btn">点赞</div>
+                        <div class="interact-btn">评论</div>
+                        <div class="interact-btn">收藏</div>
+                    </div>
+                </div>
+                <div class="moment-card">
+                    <div class="moment-time">2025-09-28 12:15</div>
+                  <div class="moment-content">在“天府之国”成都启程，慢享一碗盖碗茶的悠然，穿梭于宽窄巷子的青砖黛瓦之间，感受千年蜀文化的温润与烟火气。随后一路向西，驶入川西高原的秘境——稻城亚丁。这里被誉为“最后的香格里拉”，三座神山巍然耸立，牛奶海澄澈如镜，五色海斑斓似梦，原始森林、高山草甸与藏地信仰交织成一片人间净土。从都市的闲适到雪域的壮美，成都与稻城亚丁，一程山水，两种心境，却同样令人心驰神往
+                  </div>
+                    <div id="vedio">
+                    <video src="素材照片/稻城.mp4" autoplay loop muted width="150" height="250">稻城视频</video>
+                    <video src="素材照片/成都.mp4" autoplay loop muted width="150" height="250">成都视频</video>
+                    <img src="素材照片/1.jpg" width="250" height="250">
+                    <img src="素材照片/2.jpg" width="250" height="250">
+                    <img src="素材照片/3.jpg" width="250" height="250">
+                    </div>
+<div class="moment-interact">
+            <div class="interact-btn">点赞</div>
+                    <div class="interact-btn">评论</div>
+                    <div class="interact-btn">收藏</div>
+                  </div>
+                </div>
+            </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- 底部版权 -->
+    <footer class="footer">
+        <div class="contact">联系方式：ren_binn@foxmail.com | 137****6398</div>
+        <div class="copyright">© 2025 Forward_的个人简介展示网站 版权所有</div>
+    </footer>
+</body>
+</html>
